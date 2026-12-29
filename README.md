@@ -1,0 +1,29 @@
+# GAIA · Environmental Monitoring Prototype
+
+**Monitoring Nature. Automating Data Flows.**
+
+GAIA is an interactive environmental monitoring prototype developed during the University of Michigan-Dearborn summer engineering program in June 2026. It was designed around the Environmental Interpretive Center (EIC) as an academic concept for bringing environmental observations together in one interface.
+
+## Demo
+
+Open `index.html` in a modern browser. No installation, backend, API key or external service is required.
+
+## Features
+
+- Interactive ecosystem map with selectable monitoring zones
+- Simulated water, soil, acoustic and weather sensors
+- Sensor integration and calibration workflows
+- Alerts, analytics and environmental health indicators
+- Mobile interface preview
+- Report generation and JSON snapshot export
+- Presentation demo mode
+
+## Implementation
+
+The prototype is a standalone HTML/CSS/JavaScript application. It runs locally in the browser. Sensor readings, alerts, health scores and automated insights are **simulated**; no physical sensors are connected and no live environmental data is collected.
+
+This is a student prototype, not an official university service or a deployed EIC monitoring system. The project is not affiliated with or endorsed by the University of Michigan-Dearborn.
+
+## Development
+
+The original classroom prototype was created in June 2026. This public version retains the original interface and demonstration workflows, while making the simulated nature of the data explicit and safely rendering user-entered sensor names.
