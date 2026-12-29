@@ -6,7 +6,9 @@ GAIA is an interactive environmental monitoring prototype developed during the U
 
 ## Demo
 
-Open `index.html` in a modern browser. No installation, backend, API key or external service is required.
+**[Launch the interactive GAIA demo](https://aur3ns.github.io/GAIA/)**
+
+Alternatively, open `index.html` in a modern browser. No installation, backend, API key or external service is required.
 
 ## Features
 
