@@ -23,6 +23,21 @@ GAIA is an interactive environmental monitoring prototype developed during the U
 > [!NOTE]
 > GAIA is an academic prototype using simulated data. It is not a deployed monitoring system and is not an official service endorsed by the university.
 
+## Academic context
+
+<table>
+  <tr>
+    <td align="center" width="180"><a href="https://umdearborn.edu/"><img src="assets/um-dearborn-logo.png" alt="University of Michigan-Dearborn" height="90"></a></td>
+    <td><strong>University of Michigan-Dearborn</strong><br>Summer engineering program · June 2026</td>
+  </tr>
+  <tr>
+    <td align="center" width="180"><a href="https://www.esiea.fr/"><img src="assets/esiea-logo.png" alt="ESIEA" height="90"></a></td>
+    <td><strong>ESIEA</strong><br>Home engineering school</td>
+  </tr>
+</table>
+
+The institutional marks identify the student's academic context only; they do not imply institutional approval or sponsorship.
+
 ## 🌿 What GAIA explores
 
 | Monitoring | Platform |
