@@ -13,7 +13,7 @@ Alternatively, open `index.html` in a modern browser. No installation, backend, 
 ## Original project materials
 
 - [Original presentation (PowerPoint, 5 slides)](presentation/Gaia_presentation.pptx) — the academic concept, system flow and interface preview.
-- [Original interactive mockup (V2, HTML)](mockup/GAIA_platform_mockup_v2_interactive.html) — the last classroom version preserved as originally submitted in June 2026.
+- [Original interactive mockup (V2, HTML)](mockup/GAIA_platform_mockup_v2_interactive.html) — the last classroom version preserved as archived in June 2026.
 
 The original materials illustrate proposed functionality and contain simulated readings, not live monitoring data. Use the live demo above for the maintained public version.
 
