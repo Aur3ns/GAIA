@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GAIA Interactive Platform Mockup</title>
+  <style>
+    :root{
+      --bg:#020711;
+      --panel:#061726;
+      --panel2:#092235;
+      --panel3:#0b2b3f;
+      --cyan:#19f6ff;
+      --cyan2:#0aa9bd;
+      --green:#8be640;
+      --lime:#c5ff55;
+      --yellow:#ffd84d;
+      --orange:#ff9a32;
+      --red:#ff4b58;
+      --text:#ecfbff;
+      --muted:#83aebb;
+      --line:rgba(25,246,255,.36);
+      --line2:rgba(139,230,64,.32);
+      --shadow:0 0 24px rgba(25,246,255,.16);
+      --glow:0 0 16px rgba(25,246,255,.42);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:
+        radial-gradient(circle at 72% 10%, rgba(139,230,64,.10), transparent 30%),
+        radial-gradient(circle at 15% 80%, rgba(25,246,255,.10), transparent 36%),
+        linear-gradient(135deg,#020711 0%,#020b14 45%,#06101b 100%);
+      color:var(--text);
+      font-family:"Courier New", ui-monospace, monospace;
+      overflow-x:hidden;
+    }
+    body:before{
+      content:"";
+      position:fixed;inset:0;
+      pointer-events:none;
+      background-image:
+        linear-gradient(rgba(25,246,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(25,246,255,.05) 1px, transparent 1px);
+      background-size:36px 36px;
+      mask-image:radial-gradient(circle at center, black 0%, transparent 78%);
+    }
+    .scanline{
+      position:fixed;inset:0;
+      background:linear-gradient(to bottom, transparent, rgba(25,246,255,.035), transparent);
+      height:180px;
+      animation:scan 8s linear infinite;
+      pointer-events:none;
+      z-index:1;
+    }
+    @keyframes scan{0%{transform:translateY(-180px)}100%{transform:translateY(calc(100vh + 180px))}}
+    .circuit{
+      position:fixed;inset:auto 0 0 0;height:160px;opacity:.22;pointer-events:none;
+      background:
+      linear-gradient(90deg, transparent 0 7%, var(--cyan2) 7.1% 7.3%, transparent 7.5% 18%, var(--cyan2) 18.1% 18.3%, transparent 18.5%),
+      linear-gradient(0deg, transparent 0 38%, var(--cyan2) 38.2% 39%, transparent 39.2% 58%, var(--cyan2) 58.2% 59%, transparent 59.2%);
+      clip-path:polygon(0 58%,11% 58%,14% 42%,25% 42%,30% 66%,47% 66%,52% 48%,71% 48%,76% 70%,100% 70%,100% 100%,0 100%);
+      z-index:0;
+    }
+    .wrap{max-width:1600px;margin:0 auto;padding:24px;position:relative;z-index:2}
+    header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:18px}
+    .brand{display:flex;align-items:center;gap:15px}
+    .logo{
+      width:64px;height:64px;border:1px solid var(--line);display:grid;place-items:center;background:rgba(25,246,255,.07);
+      box-shadow:var(--shadow);clip-path:polygon(9% 0,91% 0,100% 9%,100% 91%,91% 100%,9% 100%,0 91%,0 9%);
+    }
+    .pixel-gaia{
+      width:46px;height:46px;image-rendering:pixelated;filter:drop-shadow(0 0 8px rgba(25,246,255,.65));
+      background:
+      linear-gradient(var(--cyan),var(--cyan)) 22px 2px/3px 8px no-repeat,
+      linear-gradient(var(--green),var(--green)) 9px 8px/5px 5px no-repeat,
+      linear-gradient(var(--green),var(--green)) 32px 8px/5px 5px no-repeat,
+      linear-gradient(var(--cyan),var(--cyan)) 14px 14px/18px 14px no-repeat,
+      linear-gradient(var(--cyan2),var(--cyan2)) 8px 23px/7px 11px no-repeat,
+      linear-gradient(var(--cyan2),var(--cyan2)) 31px 23px/7px 11px no-repeat,
+      linear-gradient(var(--green),var(--green)) 20px 29px/6px 12px no-repeat,
+      linear-gradient(var(--lime),var(--lime)) 15px 31px/16px 6px no-repeat,
+      linear-gradient(#020711,#020711) 18px 19px/3px 2px no-repeat,
+      linear-gradient(#020711,#020711) 26px 19px/3px 2px no-repeat;
+    }
+    h1{margin:0;color:var(--cyan);font-size:35px;letter-spacing:2px;text-shadow:0 0 12px rgba(25,246,255,.45)}
+    .subtitle{color:var(--green);font-size:14px;letter-spacing:1px;margin-top:5px}
+    .top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+    .chip{
+      border:1px solid rgba(25,246,255,.26);background:rgba(25,246,255,.06);padding:8px 10px;color:var(--muted);font-size:13px;
+      clip-path:polygon(0 7px,7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px));
+    }
+    .live-dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--green);box-shadow:0 0 12px var(--green);margin-right:6px}
+    button{font-family:inherit}
+    .btn{
+      border:1px solid var(--cyan);background:rgba(25,246,255,.08);color:var(--cyan);padding:9px 11px;cursor:pointer;
+      box-shadow:0 0 12px rgba(25,246,255,.13);
+      clip-path:polygon(0 7px,7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px));
+    }
+    .btn:hover{background:rgba(25,246,255,.16);box-shadow:var(--glow)}
+    .btn.green{border-color:var(--green);color:var(--green);background:rgba(139,230,64,.08)}
+    .btn.yellow{border-color:var(--yellow);color:var(--yellow);background:rgba(255,216,77,.08)}
+    .btn.red{border-color:var(--red);color:var(--red);background:rgba(255,75,88,.08)}
+    .app{
+      display:grid;
+      grid-template-columns:82px minmax(620px,1fr) 350px;
+      gap:16px;
+      min-height:720px;
+    }
+    .panel{
+      background:linear-gradient(145deg,rgba(6,23,38,.94),rgba(2,10,18,.92));
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      clip-path:polygon(0 13px,13px 0,calc(100% - 13px) 0,100% 13px,100% calc(100% - 13px),calc(100% - 13px) 100%,13px 100%,0 calc(100% - 13px));
+      padding:16px;
+    }
+    .panel h2{margin:0 0 14px;color:var(--lime);font-size:18px;letter-spacing:1px}
+    .panel h2:before{content:"✦ ";color:var(--green)}
+    .sidebar{
+      display:flex;flex-direction:column;align-items:center;padding:14px 8px;gap:10px;
+    }
+    .navbtn{
+      width:58px;height:58px;border:1px solid rgba(25,246,255,.24);background:rgba(25,246,255,.04);color:var(--muted);cursor:pointer;
+      display:grid;place-items:center;gap:0;font-size:11px;position:relative;
+      clip-path:polygon(0 10px,10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px));
+    }
+    .navbtn span:first-child{font-size:21px}
+    .navbtn.active,.navbtn:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 14px rgba(25,246,255,.22);background:rgba(25,246,255,.10)}
+    .main{display:grid;grid-template-rows:auto 1fr;gap:14px}
+    .screen{display:none}
+    .screen.active{display:block}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .tab{
+      border:1px solid rgba(25,246,255,.25);background:rgba(25,246,255,.04);color:var(--muted);padding:8px 10px;cursor:pointer;font-size:13px;
+    }
+    .tab.active,.tab:hover{color:var(--cyan);border-color:var(--cyan);box-shadow:0 0 10px rgba(25,246,255,.15)}
+    .dashboard-grid{display:grid;grid-template-columns:1.45fr .95fr;gap:14px}
+    .map{
+      height:486px;position:relative;overflow:hidden;border:1px solid rgba(25,246,255,.26);
+      background:radial-gradient(circle at 52% 52%,rgba(22,74,38,.85),transparent 42%),radial-gradient(circle at 56% 55%,rgba(0,91,135,.7),transparent 20%),linear-gradient(145deg,rgba(9,54,36,.85),rgba(2,12,20,.75));
+      clip-path:polygon(0 13px,13px 0,calc(100% - 13px) 0,100% 13px,100% calc(100% - 13px),calc(100% - 13px) 100%,13px 100%,0 calc(100% - 13px));
+      transition:.25s;
+    }
+    .map.zoom{transform:scale(1.02);box-shadow:0 0 28px rgba(25,246,255,.28)}
+    .map svg{position:absolute;inset:0;width:100%;height:100%}
+    .zone-label{
+      position:absolute;border:1px solid var(--line);background:rgba(2,10,18,.86);color:var(--text);padding:6px 9px;font-size:12px;
+      box-shadow:0 0 10px rgba(25,246,255,.15);cursor:pointer;
+    }
+    .zone-label:hover{border-color:var(--lime);color:var(--lime)}
+    .sensor-dot{
+      position:absolute;width:16px;height:16px;border-radius:50%;border:2px solid var(--cyan);box-shadow:0 0 12px var(--cyan);background:#03121d;cursor:pointer;
+      animation:pulse 2s infinite;
+    }
+    .sensor-dot.warn{border-color:var(--yellow);box-shadow:0 0 12px var(--yellow)}
+    .sensor-dot.off{border-color:var(--red);box-shadow:0 0 12px var(--red);animation:none}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25);opacity:.75}}
+    .layer-panel{display:flex;gap:8px;position:absolute;right:12px;bottom:12px;flex-wrap:wrap}
+    .map-msg{
+      position:absolute;left:12px;bottom:12px;color:var(--muted);font-size:12px;background:rgba(2,10,18,.78);border:1px solid rgba(25,246,255,.18);padding:7px 9px;
+    }
+    .card-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .stat{
+      background:rgba(25,246,255,.045);border:1px solid rgba(25,246,255,.20);padding:14px;
+      clip-path:polygon(0 10px,10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px));
+    }
+    .stat-title{color:var(--muted);font-size:13px}
+    .stat-number{font-size:42px;color:var(--cyan);font-weight:bold;text-shadow:0 0 10px rgba(25,246,255,.35)}
+    .small{font-size:12px;color:var(--muted)}
+    .ok{color:var(--green)}.warnText{color:var(--yellow)}.bad{color:var(--red)}.cyan{color:var(--cyan)}
+    .bar{height:10px;background:rgba(25,246,255,.12);border:1px solid rgba(25,246,255,.22);margin-top:10px;overflow:hidden}
+    .bar span{height:100%;display:block;width:87%;background:linear-gradient(90deg,var(--green),var(--lime));box-shadow:0 0 12px var(--green);transition:.3s}
+    .chart{height:130px;border:1px solid rgba(25,246,255,.18);background:rgba(25,246,255,.035);overflow:hidden;margin-top:10px}
+    .chart svg{width:100%;height:100%}
+    .side{display:flex;flex-direction:column;gap:14px}
+    .alert{
+      display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:10px;border-bottom:1px solid rgba(25,246,255,.12);
+    }
+    .alert strong{display:block;font-size:13px}.alert span{font-size:11px;color:var(--muted)}
+    .alert:last-child{border-bottom:0}
+    .mini-btn{padding:6px 8px;font-size:11px}
+    .list{display:grid;gap:10px}
+    .row{
+      display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;border:1px solid rgba(25,246,255,.18);background:rgba(25,246,255,.035);padding:10px;
+    }
+    .row.clickable{cursor:pointer}.row.clickable:hover{border-color:var(--cyan);background:rgba(25,246,255,.08)}
+    .progress{height:8px;background:rgba(25,246,255,.12);border:1px solid rgba(25,246,255,.18);overflow:hidden;margin-top:6px}
+    .progress span{display:block;height:100%;background:var(--cyan);width:60%}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:30;padding:20px}
+    .modal-backdrop.show{display:flex}
+    .modal{width:min(620px,100%);background:linear-gradient(145deg,#061726,#020a12);border:1px solid var(--cyan);box-shadow:0 0 38px rgba(25,246,255,.25);padding:20px;clip-path:polygon(0 16px,16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px))}
+    .modal h2{margin:0 0 12px;color:var(--cyan)}
+    label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
+    input,select,textarea{
+      width:100%;padding:10px;background:rgba(25,246,255,.06);border:1px solid rgba(25,246,255,.24);color:var(--text);font-family:inherit;
+    }
+    textarea{min-height:90px;resize:vertical}
+    .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+    .toast{
+      position:fixed;right:24px;bottom:24px;background:rgba(6,23,38,.98);border:1px solid var(--cyan);color:var(--text);
+      box-shadow:0 0 26px rgba(25,246,255,.25);padding:14px 18px;z-index:40;transform:translateY(120px);opacity:0;transition:.3s;
+    }
+    .toast.show{transform:translateY(0);opacity:1}
+    .phone-wrap{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:start}
+    .phone{
+      width:260px;border:2px solid var(--line);border-radius:28px;padding:12px;background:#020912;box-shadow:0 0 28px rgba(25,246,255,.18);
+    }
+    .phone-screen{border:1px solid rgba(25,246,255,.28);border-radius:20px;background:linear-gradient(180deg,#071827,#03101b);min-height:560px;overflow:hidden}
+    .phone-head{display:flex;justify-content:space-between;align-items:center;color:var(--cyan);padding:14px;border-bottom:1px solid rgba(25,246,255,.20)}
+    .phone-content{display:none;padding:14px}.phone-content.active{display:block}
+    .score-ring{
+      width:145px;height:145px;margin:18px auto;border-radius:50%;display:grid;place-items:center;border:2px dotted var(--green);position:relative;box-shadow:inset 0 0 18px rgba(139,230,64,.18);
+    }
+    .score-ring:before{content:"";position:absolute;inset:12px;border-radius:50%;border:8px solid rgba(25,246,255,.18);border-top-color:var(--green);border-right-color:var(--green)}
+    .score-ring > div{z-index:2;text-align:center}
+    .phone-nav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid rgba(25,246,255,.20)}
+    .phone-nav button{background:transparent;border:0;color:var(--muted);padding:10px 3px;font-size:10px;cursor:pointer}
+    .phone-nav button.active,.phone-nav button:hover{color:var(--cyan)}
+    .mobile-card{border:1px solid rgba(25,246,255,.20);background:rgba(25,246,255,.04);padding:11px;margin-bottom:10px}
+    .footer-line{text-align:center;margin-top:18px;letter-spacing:1px;color:var(--text);font-size:15px}
+    @media(max-width:1200px){
+      .app{grid-template-columns:1fr}
+      .sidebar{flex-direction:row;overflow:auto}
+      .navbtn{min-width:58px}
+      .dashboard-grid,.phone-wrap{grid-template-columns:1fr}
+      .phone{margin:0 auto}
+    }
+  </style>
+</head>
+<body>
+  <div class="scanline"></div>
+  <div class="circuit"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo"><div class="pixel-gaia"></div></div>
+        <div>
+          <h1>GAIA Platform</h1>
+          <div class="subtitle">Monitoring Nature. Automating Data Flows.</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="chip"><span class="live-dot"></span><span id="liveText">Live</span></div>
+        <div class="chip">EIC Project</div>
+        <div class="chip" id="clock">--:--</div>
+        <button class="btn" onclick="refreshData()">↻ Refresh Data</button>
+        <button class="btn green" onclick="toggleDemo()">▶ Demo Mode</button>
+      </div>
+    </header>
+
+    <section class="app">
+      <nav class="panel sidebar">
+        <button class="navbtn active" data-screen="overview" onclick="showScreen('overview')"><span>⌂</span><span>Home</span></button>
+        <button class="navbtn" data-screen="mapScreen" onclick="showScreen('mapScreen')"><span>🗺</span><span>Map</span></button>
+        <button class="navbtn" data-screen="sensors" onclick="showScreen('sensors')"><span>📡</span><span>Sensors</span></button>
+        <button class="navbtn" data-screen="analytics" onclick="showScreen('analytics')"><span>▧</span><span>Data</span></button>
+        <button class="navbtn" data-screen="alerts" onclick="showScreen('alerts')"><span>🔔</span><span>Alerts</span></button>
+        <button class="navbtn" data-screen="reports" onclick="showScreen('reports')"><span>▤</span><span>Report</span></button>
+        <button class="navbtn" data-screen="settings" onclick="showScreen('settings')"><span>⚙</span><span>Setup</span></button>
+      </nav>
+
+      <main class="main">
+        <div class="panel toolbar">
+          <div class="tabs">
+            <button class="tab active" data-screen="overview" onclick="showScreen('overview')">Overview</button>
+            <button class="tab" data-screen="mapScreen" onclick="showScreen('mapScreen')">EIC Map</button>
+            <button class="tab" data-screen="sensors" onclick="showScreen('sensors')">Sensors</button>
+            <button class="tab" data-screen="analytics" onclick="showScreen('analytics')">Analytics</button>
+            <button class="tab" data-screen="alerts" onclick="showScreen('alerts')">Alerts</button>
+            <button class="tab" data-screen="reports" onclick="showScreen('reports')">Reports</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" onclick="openAddSensor()">＋ Add Sensor</button>
+            <button class="btn yellow" onclick="simulateIncident()">⚠ Simulate Alert</button>
+            <button class="btn green" onclick="exportSnapshot()">⬇ Export Snapshot</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <!-- OVERVIEW -->
+          <section id="overview" class="screen active">
+            <div class="dashboard-grid">
+              <div>
+                <h2>Unified Ecosystem View</h2>
+                <div class="map" id="mainMap">
+                  <svg viewBox="0 0 900 500" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M40,180 C120,120 200,150 250,85 C320,10 440,80 520,75 C670,65 790,150 845,220 C900,295 820,395 690,400 C580,405 535,465 410,430 C300,398 180,440 95,350 C20,270 0,220 40,180Z" fill="rgba(35,95,45,.72)" stroke="rgba(139,230,64,.35)" stroke-width="2"/>
+                    <path d="M250,120 C280,170 350,190 390,170 C455,143 505,170 535,220 C575,290 650,240 720,275 C790,315 710,370 600,350 C520,338 490,310 420,330 C330,356 240,310 230,245 C225,200 235,160 250,120Z" fill="rgba(15,59,32,.84)" stroke="rgba(25,246,255,.18)" stroke-width="2"/>
+                    <path d="M410,250 C500,190 610,215 700,205 C750,200 780,230 760,265 C735,315 610,335 510,330 C405,325 350,290 410,250Z" fill="rgba(0,99,145,.75)" stroke="rgba(25,246,255,.55)" stroke-width="3"/>
+                    <text x="510" y="282" fill="rgba(25,246,255,.65)" font-size="20" transform="rotate(-12 510 282)">FAIR LANE LAKE</text>
+                    <path d="M105,75 C220,130 165,265 260,310 C330,350 275,410 390,455" fill="none" stroke="rgba(207,179,91,.75)" stroke-width="9" stroke-linecap="round" stroke-dasharray="3 10"/>
+                    <path d="M515,80 C500,160 575,170 610,210 C675,275 625,340 685,410" fill="none" stroke="rgba(207,179,91,.62)" stroke-width="8" stroke-linecap="round" stroke-dasharray="3 10"/>
+                    <path d="M55,260 C110,285 120,340 190,360 C270,382 245,440 340,455" fill="none" stroke="rgba(0,168,207,.55)" stroke-width="10" stroke-linecap="round"/>
+                  </svg>
+                  <div class="zone-label" style="left:20%;top:12%" onclick="selectZone('EIC Center',91)">EIC Center</div>
+                  <div class="zone-label" style="left:9%;top:30%" onclick="selectZone('Forest Trails',84)">Forest Trails</div>
+                  <div class="zone-label" style="left:35%;top:45%" onclick="selectZone('Wetlands',87)">Wetlands</div>
+                  <div class="zone-label" style="left:66%;top:44%" onclick="selectZone('Fair Lane Lake',79)">Fair Lane Lake</div>
+                  <div class="zone-label" style="left:8%;top:73%" onclick="selectZone('Rouge River',76)">Rouge River</div>
+                  <div class="sensor-dot" style="left:24%;top:33%" onclick="sensorInfo('Soil Sensor FT-02','Forest Trails','Online')"></div>
+                  <div class="sensor-dot warn" style="left:54%;top:48%" onclick="sensorInfo('Microphone WL-01','Wetlands','Warning: unusual sound activity')"></div>
+                  <div class="sensor-dot" style="left:77%;top:58%" onclick="sensorInfo('Water Sensor FL-04','Fair Lane Lake','Online')"></div>
+                  <div class="sensor-dot off" style="left:31%;top:74%" onclick="sensorInfo('Weather Node OC-01','Outdoor Classroom','Offline')"></div>
+                  <div class="layer-panel">
+                    <button class="btn mini-btn" onclick="toggleLayer('Sensors')">Sensors</button>
+                    <button class="btn mini-btn" onclick="toggleLayer('Trails')">Trails</button>
+                    <button class="btn mini-btn" onclick="toggleMapZoom()">Zoom</button>
+                  </div>
+                  <div class="map-msg" id="mapMsg">Click a zone or sensor to inspect it.</div>
+                </div>
+              </div>
+              <div class="card-grid">
+                <div class="stat">
+                  <div class="stat-title">Forest Health Score</div>
+                  <div class="stat-number" id="score">87</div>
+                  <div class="ok">Healthy</div>
+                  <div class="bar"><span id="scoreBar"></span></div>
+                </div>
+                <div class="stat">
+                  <div class="stat-title">Live Sensors</div>
+                  <div class="stat-number" id="sensorCount">24</div>
+                  <div><span class="ok">Online</span> · <span class="bad" id="offlineCount">2 offline</span></div>
+                  <button class="btn mini-btn" style="margin-top:10px" onclick="openAddSensor()">＋ Add New</button>
+                </div>
+                <div class="stat">
+                  <div class="stat-title">Weather</div>
+                  <div class="stat-number" style="font-size:34px" id="weatherTemp">18°C</div>
+                  <div id="weatherState">Light rain · water rising</div>
+                  <button class="btn mini-btn" style="margin-top:10px" onclick="changeWeather()">Change Weather</button>
+                </div>
+                <div class="stat">
+                  <div class="stat-title">Alerts</div>
+                  <div class="stat-number" id="alertCount">3</div>
+                  <div class="warnText">1 requires attention</div>
+                  <button class="btn mini-btn" style="margin-top:10px" onclick="showScreen('alerts')">Open Alerts</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- MAP -->
+          <section id="mapScreen" class="screen">
+            <h2>EIC Digital Map</h2>
+            <p class="small">Interactive map mockup for the Environmental Interpretive Center: zones, sensors, and data layers.</p>
+            <div class="map" style="height:570px" id="bigMap">
+              <svg viewBox="0 0 900 500" preserveAspectRatio="none">
+                <path d="M40,180 C120,120 200,150 250,85 C320,10 440,80 520,75 C670,65 790,150 845,220 C900,295 820,395 690,400 C580,405 535,465 410,430 C300,398 180,440 95,350 C20,270 0,220 40,180Z" fill="rgba(35,95,45,.72)" stroke="rgba(139,230,64,.35)" stroke-width="2"/>
+                <path d="M410,250 C500,190 610,215 700,205 C750,200 780,230 760,265 C735,315 610,335 510,330 C405,325 350,290 410,250Z" fill="rgba(0,99,145,.75)" stroke="rgba(25,246,255,.55)" stroke-width="3"/>
+                <path d="M105,75 C220,130 165,265 260,310 C330,350 275,410 390,455" fill="none" stroke="rgba(207,179,91,.75)" stroke-width="9" stroke-linecap="round" stroke-dasharray="3 10"/>
+                <path d="M55,260 C110,285 120,340 190,360 C270,382 245,440 340,455" fill="none" stroke="rgba(0,168,207,.55)" stroke-width="10" stroke-linecap="round"/>
+                <text x="505" y="282" fill="rgba(25,246,255,.65)" font-size="20" transform="rotate(-12 505 282)">FAIR LANE LAKE</text>
+              </svg>
+              <div class="zone-label" style="left:18%;top:10%" onclick="selectZone('EIC Center',91)">EIC Center</div>
+              <div class="zone-label" style="left:12%;top:35%" onclick="selectZone('Forest Trails',84)">Forest Trails</div>
+              <div class="zone-label" style="left:42%;top:40%" onclick="selectZone('Wetlands',87)">Wetlands</div>
+              <div class="zone-label" style="left:66%;top:45%" onclick="selectZone('Fair Lane Lake',79)">Fair Lane Lake</div>
+              <div class="zone-label" style="left:9%;top:72%" onclick="selectZone('Rouge River',76)">Rouge River</div>
+              <div class="sensor-dot" style="left:24%;top:33%" onclick="sensorInfo('Soil Sensor FT-02','Forest Trails','Online')"></div>
+              <div class="sensor-dot warn" style="left:54%;top:48%" onclick="sensorInfo('Microphone WL-01','Wetlands','Warning')"></div>
+              <div class="sensor-dot" style="left:77%;top:58%" onclick="sensorInfo('Water Sensor FL-04','Fair Lane Lake','Online')"></div>
+              <div class="sensor-dot off" style="left:31%;top:74%" onclick="sensorInfo('Weather Node OC-01','Outdoor Classroom','Offline')"></div>
+              <div class="layer-panel">
+                <button class="btn mini-btn" onclick="toggleLayer('Water')">Water Layer</button>
+                <button class="btn mini-btn" onclick="toggleLayer('Sound')">Sound Layer</button>
+                <button class="btn mini-btn" onclick="toggleLayer('Soil')">Soil Layer</button>
+                <button class="btn mini-btn" onclick="toggleMapZoom()">Zoom</button>
+              </div>
+              <div class="map-msg" id="bigMapMsg">Layer: default ecosystem view</div>
+            </div>
+          </section>
+
+          <!-- SENSORS -->
+          <section id="sensors" class="screen">
+            <div class="toolbar" style="margin-bottom:14px">
+              <div>
+                <h2>Sensor Network</h2>
+                <div class="small">Plug-and-play integration: new sensors are standardized and connected automatically.</div>
+              </div>
+              <button class="btn green" onclick="openAddSensor()">＋ Add Sensor</button>
+            </div>
+            <div class="list" id="sensorList"></div>
+          </section>
+
+          <!-- ANALYTICS -->
+          <section id="analytics" class="screen">
+            <h2>Analytics Console</h2>
+            <div class="dashboard-grid">
+              <div class="stat">
+                <div class="stat-title">Water Level / Humidity / Sound Activity</div>
+                <div class="chart" style="height:300px">
+                  <svg viewBox="0 0 700 300" preserveAspectRatio="none" id="analyticsChart">
+                    <polyline fill="none" stroke="rgba(25,246,255,.95)" stroke-width="4" points="0,210 60,180 120,195 180,120 240,150 300,108 360,170 420,120 480,132 540,80 600,120 700,95"/>
+                    <polyline fill="none" stroke="rgba(139,230,64,.95)" stroke-width="4" points="0,230 60,220 120,210 180,200 240,215 300,175 360,185 420,155 480,170 540,145 600,155 700,138"/>
+                    <polyline fill="none" stroke="rgba(255,216,77,.95)" stroke-width="4" points="0,180 60,175 120,135 180,160 240,100 300,130 360,95 420,110 480,88 540,118 600,70 700,92"/>
+                  </svg>
+                </div>
+                <div style="display:flex;gap:16px;margin-top:10px;flex-wrap:wrap">
+                  <span class="cyan">■ Water</span><span class="ok">■ Humidity</span><span class="warnText">■ Sound</span>
+                </div>
+                <button class="btn" style="margin-top:14px" onclick="randomizeChart()">Randomize Chart</button>
+              </div>
+              <div>
+                <div class="stat" style="margin-bottom:12px">
+                  <div class="stat-title">Data Flow Status</div>
+                  <div class="row"><div>📡</div><div>Sensor ingestion</div><div class="ok">OK</div></div>
+                  <div class="row"><div>⇄</div><div>Data standardization</div><div class="ok">OK</div></div>
+                  <div class="row"><div>▧</div><div>Real-time analysis</div><div class="warnText">Busy</div></div>
+                </div>
+                <div class="stat">
+                  <div class="stat-title">GAIA Interpretation</div>
+                  <p id="interpretation">Wetland sound activity is higher than usual, but the global ecosystem score remains healthy.</p>
+                  <button class="btn green" onclick="generateInsight()">Generate New Insight</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ALERTS -->
+          <section id="alerts" class="screen">
+            <div class="toolbar" style="margin-bottom:14px">
+              <div>
+                <h2>Smart Alerts</h2>
+                <div class="small">Alerts become actionable information instead of isolated raw data.</div>
+              </div>
+              <div class="tabs">
+                <button class="tab active" onclick="filterAlerts('all', this)">All</button>
+                <button class="tab" onclick="filterAlerts('warning', this)">Warnings</button>
+                <button class="tab" onclick="filterAlerts('info', this)">Info</button>
+              </div>
+            </div>
+            <div class="list" id="alertList"></div>
+            <button class="btn green" style="margin-top:12px" onclick="ackAll()">Acknowledge All</button>
+          </section>
+
+          <!-- REPORTS -->
+          <section id="reports" class="screen">
+            <h2>Reports</h2>
+            <div class="dashboard-grid">
+              <div class="stat">
+                <div class="stat-title">Generate Presentation Report</div>
+                <p class="small">This creates a short text report you can copy into slides or use as speaker notes.</p>
+                <textarea id="reportText" readonly></textarea>
+                <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+                  <button class="btn green" onclick="generateReport()">Generate Report</button>
+                  <button class="btn" onclick="copyReport()">Copy Report</button>
+                  <button class="btn yellow" onclick="downloadReport()">Download .txt</button>
+                </div>
+              </div>
+              <div class="stat">
+                <div class="stat-title">Snapshot</div>
+                <div class="row"><div>🌿</div><div>Forest Health Score</div><div id="repScore">87</div></div>
+                <div class="row"><div>📡</div><div>Online sensors</div><div id="repSensors">24</div></div>
+                <div class="row"><div>🔔</div><div>Open alerts</div><div id="repAlerts">3</div></div>
+                <button class="btn" style="margin-top:12px" onclick="exportSnapshot()">Export Snapshot</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- SETTINGS -->
+          <section id="settings" class="screen">
+            <h2>System Setup</h2>
+            <div class="dashboard-grid">
+              <div class="stat">
+                <div class="stat-title">Sensor Integration Mode</div>
+                <label><input type="checkbox" id="autoIntegrate" checked onchange="saveSettings()"> Automatic sensor recognition</label>
+                <label><input type="checkbox" id="dataStandard" checked onchange="saveSettings()"> Data standardization</label>
+                <label><input type="checkbox" id="smartAlerts" checked onchange="saveSettings()"> Smart alert generation</label>
+                <label><input type="checkbox" id="visitorMode" checked onchange="saveSettings()"> Visitor-friendly explanations</label>
+              </div>
+              <div class="stat">
+                <div class="stat-title">Presentation Mode</div>
+                <p class="small">Use this to quickly demonstrate the concept during the oral presentation.</p>
+                <button class="btn green" onclick="runPresentationDemo()">Run 20-second Demo</button>
+                <button class="btn yellow" onclick="resetMockup()">Reset Mockup</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <aside class="side">
+        <section class="panel">
+          <h2>Mobile Preview</h2>
+          <div class="phone-wrap">
+            <div class="phone">
+              <div class="phone-screen">
+                <div class="phone-head"><strong>GAIA</strong><span>☰</span></div>
+                <div id="phoneHome" class="phone-content active">
+                  <div class="small">Ecosystem Status</div>
+                  <div class="score-ring"><div><div class="stat-number" style="font-size:44px" id="phoneScore">87</div><div class="ok">Healthy</div></div></div>
+                  <div class="mobile-card">📡 Sensors: <span id="phoneSensors" class="ok">24 online</span></div>
+                  <div class="mobile-card">🐦 Wildlife: <span class="ok">Active</span></div>
+                  <div class="mobile-card">🔔 Alerts: <span id="phoneAlerts" class="warnText">3 open</span></div>
+                </div>
+                <div id="phoneMap" class="phone-content">
+                  <div class="mobile-card">🗺 Map opened</div>
+                  <div class="mobile-card">Selected zone: <span id="phoneZone">Wetlands</span></div>
+                  <button class="btn" style="width:100%" onclick="selectZone('Wetlands',87)">Inspect Wetlands</button>
+                </div>
+                <div id="phoneSensorsScreen" class="phone-content">
+                  <div class="mobile-card">＋ Add a new sensor</div>
+                  <button class="btn green" style="width:100%" onclick="openAddSensor()">Start Setup</button>
+                </div>
+                <div id="phoneAlertsScreen" class="phone-content">
+                  <div class="mobile-card">🔔 Unusual sound activity<br><span class="small">Near Wetlands</span></div>
+                  <button class="btn" style="width:100%" onclick="showScreen('alerts')">Open Alerts</button>
+                </div>
+                <div id="phoneProfile" class="phone-content">
+                  <div class="mobile-card">GAIA EIC Project</div>
+                  <div class="mobile-card">Mode: Presentation demo</div>
+                </div>
+                <div class="phone-nav">
+                  <button class="active" onclick="phoneNav('phoneHome', this)">Home</button>
+                  <button onclick="phoneNav('phoneMap', this)">Map</button>
+                  <button onclick="phoneNav('phoneSensorsScreen', this)">Sensor</button>
+                  <button onclick="phoneNav('phoneAlertsScreen', this)">Alerts</button>
+                  <button onclick="phoneNav('phoneProfile', this)">Info</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Live Console</h2>
+          <div class="list" id="console"></div>
+        </section>
+      </aside>
+    </section>
+
+    <div class="footer-line">GAIA transforms environmental signals into simple, actionable information.</div>
+  </div>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <h2>＋ Add New Sensor</h2>
+      <p class="small">Demo of GAIA’s automatic sensor integration workflow.</p>
+      <label>Sensor Type</label>
+      <select id="newSensorType">
+        <option>Water sensor</option>
+        <option>Soil sensor</option>
+        <option>Microphone</option>
+        <option>Weather station</option>
+        <option>Visitor observation node</option>
+      </select>
+      <label>Zone</label>
+      <select id="newSensorZone">
+        <option>Fair Lane Lake</option>
+        <option>Wetlands</option>
+        <option>Forest Trails</option>
+        <option>Outdoor Classroom</option>
+        <option>Rouge River</option>
+      </select>
+      <label>Custom Name</label>
+      <input id="newSensorName" placeholder="Example: Water Sensor FL-05"/>
+      <div class="modal-actions">
+        <button class="btn red" onclick="closeModal()">Cancel</button>
+        <button class="btn green" onclick="integrateSensor()">Integrate Automatically</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Action completed.</div>
+
+  <script>
+    let state = {
+      score:87,
+      sensors:24,
+      offline:2,
+      alerts:[
+        {type:"warning", icon:"🔔", title:"Unusual sound activity", zone:"Wetlands", time:"2 min ago", open:true},
+        {type:"warning", icon:"💧", title:"Water level rising", zone:"Fair Lane Lake", time:"18 min ago", open:true},
+        {type:"info", icon:"📡", title:"New sensor connected", zone:"Outdoor Classroom", time:"25 min ago", open:true}
+      ],
+      sensorList:[
+        ["📡","Water Sensor FL-04","Fair Lane Lake","Online","91%"],
+        ["🎙️","Microphone WL-01","Wetlands","Warning","74%"],
+        ["🌱","Soil Sensor FT-02","Forest Trails","Online","88%"],
+        ["🌧️","Weather Node OC-01","Outdoor Classroom","Offline","0%"],
+        ["🌊","River Sensor RR-03","Rouge River","Online","82%"]
+      ],
+      demo:false
+    };
+
+    function tickClock(){
+      const d = new Date();
+      document.getElementById("clock").textContent = d.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+    }
+    setInterval(tickClock,1000); tickClock();
+
+    function toast(msg){
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(()=>t.classList.remove("show"),2300);
+      addConsole(msg);
+    }
+
+    function addConsole(msg){
+      const c = document.getElementById("console");
+      const row = document.createElement("div");
+      row.className = "row";
+      row.innerHTML = `<div>▸</div><div>${msg}</div><div class="small">${new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"})}</div>`;
+      c.prepend(row);
+      while(c.children.length>5) c.removeChild(c.lastChild);
+    }
+
+    function showScreen(id){
+      document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      document.querySelectorAll(".navbtn,.tab").forEach(b=>b.classList.remove("active"));
+      document.querySelectorAll(`[data-screen="${id}"]`).forEach(b=>b.classList.add("active"));
+      toast("Opened " + id.replace("Screen","").replace("overview","Overview"));
+    }
+
+    function updateAll(){
+      document.getElementById("score").textContent = state.score;
+      document.getElementById("phoneScore").textContent = state.score;
+      document.getElementById("scoreBar").style.width = state.score + "%";
+      document.getElementById("sensorCount").textContent = state.sensors;
+      document.getElementById("phoneSensors").textContent = state.sensors + " online";
+      document.getElementById("offlineCount").textContent = state.offline + " offline";
+      const openAlerts = state.alerts.filter(a=>a.open).length;
+      document.getElementById("alertCount").textContent = openAlerts;
+      document.getElementById("phoneAlerts").textContent = openAlerts + " open";
+      document.getElementById("repScore").textContent = state.score;
+      document.getElementById("repSensors").textContent = state.sensors;
+      document.getElementById("repAlerts").textContent = openAlerts;
+      renderSensors();
+      renderAlerts("all");
+    }
+
+    function renderSensors(){
+      const list = document.getElementById("sensorList");
+      list.innerHTML = "";
+      state.sensorList.forEach((s,i)=>{
+        const statusClass = s[3] === "Online" ? "ok" : (s[3] === "Offline" ? "bad" : "warnText");
+        const row = document.createElement("div");
+        row.className = "row clickable";
+        row.onclick = ()=>sensorInfo(s[1],s[2],s[3]);
+        row.innerHTML = `<div style="font-size:24px">${s[0]}</div><div><strong>${s[1]}</strong><div class="small">${s[2]} · <span class="${statusClass}">${s[3]}</span><div class="progress"><span style="width:${s[4]}"></span></div></div></div><button class="btn mini-btn" onclick="event.stopPropagation(); calibrateSensor(${i})">Calibrate</button>`;
+        list.appendChild(row);
+      });
+    }
+
+    function renderAlerts(filter){
+      const list = document.getElementById("alertList");
+      list.innerHTML = "";
+      let alerts = state.alerts.filter(a=>a.open);
+      if(filter !== "all") alerts = alerts.filter(a=>a.type===filter);
+      if(alerts.length === 0){
+        list.innerHTML = `<div class="stat">✅ No open alerts in this category.</div>`;
+        return;
+      }
+      alerts.forEach((a,i)=>{
+        const originalIndex = state.alerts.indexOf(a);
+        const row = document.createElement("div");
+        row.className = "alert";
+        row.innerHTML = `<div style="font-size:24px">${a.icon}</div><div><strong>${a.title}</strong><span>${a.zone} · ${a.time}</span></div><button class="btn mini-btn" onclick="ackAlert(${originalIndex})">Ack</button>`;
+        list.appendChild(row);
+      });
+    }
+
+    function filterAlerts(filter, btn){
+      document.querySelectorAll("#alerts .tab").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      renderAlerts(filter);
+      toast("Filtered alerts: " + filter);
+    }
+
+    function ackAlert(i){
+      state.alerts[i].open = false;
+      updateAll();
+      toast("Alert acknowledged");
+    }
+    function ackAll(){
+      state.alerts.forEach(a=>a.open=false);
+      updateAll();
+      toast("All alerts acknowledged");
+    }
+
+    function openAddSensor(){document.getElementById("modal").classList.add("show")}
+    function closeModal(){document.getElementById("modal").classList.remove("show")}
+
+    function integrateSensor(){
+      const type = document.getElementById("newSensorType").value;
+      const zone = document.getElementById("newSensorZone").value;
+      let name = document.getElementById("newSensorName").value.trim();
+      if(!name){
+        const code = Math.floor(10+Math.random()*89);
+        name = type.replace("sensor","Sensor").replace("station","Station") + " " + zone.split(" ").map(w=>w[0]).join("") + "-" + code;
+      }
+      const icon = type.includes("Water") ? "💧" : type.includes("Soil") ? "🌱" : type.includes("Microphone") ? "🎙️" : type.includes("Weather") ? "🌧️" : "👁️";
+      state.sensorList.push([icon,name,zone,"Online","100%"]);
+      state.sensors += 1;
+      if(state.score < 95) state.score += 1;
+      state.alerts.unshift({type:"info",icon:"📡",title:"New sensor integrated automatically",zone:zone,time:"now",open:true});
+      closeModal();
+      updateAll();
+      toast("New sensor integrated automatically");
+    }
+
+    function refreshData(){
+      state.score = Math.max(72, Math.min(96, state.score + Math.floor(Math.random()*7)-3));
+      document.getElementById("weatherTemp").textContent = (16+Math.floor(Math.random()*8)) + "°C";
+      updateAll();
+      toast("Live data refreshed");
+    }
+
+    function simulateIncident(){
+      const incidents = [
+        ["🔔","Unusual sound activity","Wetlands"],
+        ["💧","Water level rising","Fair Lane Lake"],
+        ["🌱","Low soil moisture","Forest Trails"],
+        ["🗑️","Visitor observation: trail issue","Outdoor Classroom"]
+      ];
+      const i = incidents[Math.floor(Math.random()*incidents.length)];
+      state.alerts.unshift({type:"warning",icon:i[0],title:i[1],zone:i[2],time:"now",open:true});
+      state.score = Math.max(70,state.score-2);
+      updateAll();
+      showScreen("alerts");
+      toast("New smart alert generated");
+    }
+
+    function selectZone(name,score){
+      document.getElementById("mapMsg").textContent = name + " selected · Health Score: " + score + "/100";
+      document.getElementById("bigMapMsg").textContent = name + " selected · Health Score: " + score + "/100";
+      document.getElementById("phoneZone").textContent = name;
+      toast("Zone selected: " + name);
+    }
+    function sensorInfo(name,zone,status){
+      toast(name + " · " + zone + " · " + status);
+    }
+    function calibrateSensor(i){
+      state.sensorList[i][4] = "100%";
+      state.sensorList[i][3] = "Online";
+      renderSensors();
+      toast("Sensor calibrated: " + state.sensorList[i][1]);
+    }
+
+    function toggleLayer(layer){toast(layer + " layer toggled")}
+    function toggleMapZoom(){
+      document.getElementById("mainMap").classList.toggle("zoom");
+      document.getElementById("bigMap").classList.toggle("zoom");
+      toast("Map zoom toggled");
+    }
+
+    function changeWeather(){
+      const states = [["18°C","Light rain · water rising"],["24°C","Sunny · normal water level"],["12°C","Cloudy · high humidity"],["20°C","Windy · sound noise increased"]];
+      const s = states[Math.floor(Math.random()*states.length)];
+      document.getElementById("weatherTemp").textContent = s[0];
+      document.getElementById("weatherState").textContent = s[1];
+      toast("Weather simulation updated");
+    }
+
+    function randomizeChart(){
+      const colors = ["rgba(25,246,255,.95)","rgba(139,230,64,.95)","rgba(255,216,77,.95)"];
+      const svg = document.getElementById("analyticsChart");
+      svg.innerHTML = "";
+      for(let j=0;j<3;j++){
+        let pts = [];
+        for(let x=0;x<=700;x+=60){
+          pts.push(x + "," + (70 + Math.floor(Math.random()*170)));
+        }
+        const p = document.createElementNS("http://www.w3.org/2000/svg","polyline");
+        p.setAttribute("fill","none");p.setAttribute("stroke",colors[j]);p.setAttribute("stroke-width","4");p.setAttribute("points",pts.join(" "));
+        svg.appendChild(p);
+      }
+      toast("Analytics chart updated");
+    }
+
+    function generateInsight(){
+      const insights = [
+        "Wetland sound activity is higher than usual, but the global ecosystem score remains healthy.",
+        "Fair Lane Lake shows rising water levels, so GAIA recommends closer monitoring after rainfall.",
+        "Forest Trails are stable, but one soil sensor suggests a dry area that may need observation.",
+        "New sensor data was standardized successfully and added to the unified ecosystem view."
+      ];
+      document.getElementById("interpretation").textContent = insights[Math.floor(Math.random()*insights.length)];
+      toast("New GAIA insight generated");
+    }
+
+    function generateReport(){
+      const report = `GAIA EIC Project Snapshot
+
+Forest Health Score: ${state.score}/100
+Online Sensors: ${state.sensors}
+Open Alerts: ${state.alerts.filter(a=>a.open).length}
+
+Summary:
+GAIA connects water sensors, soil sensors, microphones, weather data, and visitor observations into one platform. It simplifies the integration of new sensors and automates data flows, so EIC staff and students can understand ecosystem conditions faster.
+
+Key idea:
+Instead of scattered data, GAIA turns natural signals into clear, actionable information.`;
+      document.getElementById("reportText").value = report;
+      toast("Report generated");
+    }
+
+    function copyReport(){
+      const text = document.getElementById("reportText");
+      if(!text.value) generateReport();
+      text.select();
+      document.execCommand("copy");
+      toast("Report copied to clipboard");
+    }
+
+    function downloadReport(){
+      if(!document.getElementById("reportText").value) generateReport();
+      const blob = new Blob([document.getElementById("reportText").value], {type:"text/plain"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "GAIA_EIC_report.txt";
+      a.click();
+      toast("Report downloaded");
+    }
+
+    function exportSnapshot(){
+      const data = {
+        project:"GAIA EIC",
+        score:state.score,
+        sensors_online:state.sensors,
+        offline:state.offline,
+        open_alerts:state.alerts.filter(a=>a.open).length,
+        timestamp:new Date().toISOString()
+      };
+      const blob = new Blob([JSON.stringify(data,null,2)], {type:"application/json"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "gaia_snapshot.json";
+      a.click();
+      toast("Snapshot exported");
+    }
+
+    function saveSettings(){toast("Settings saved")}
+    function toggleDemo(){
+      state.demo = !state.demo;
+      document.getElementById("liveText").textContent = state.demo ? "Demo Running" : "Live";
+      toast(state.demo ? "Demo mode activated" : "Demo mode stopped");
+    }
+    function runPresentationDemo(){
+      showScreen("overview");
+      toast("Demo step 1: unified map");
+      setTimeout(()=>openAddSensor(),2500);
+      setTimeout(()=>{ closeModal(); integrateSensor(); },5500);
+      setTimeout(()=>simulateIncident(),8500);
+      setTimeout(()=>showScreen("analytics"),12000);
+      setTimeout(()=>showScreen("reports"),16000);
+      setTimeout(()=>generateReport(),17500);
+    }
+    function resetMockup(){
+      state.score=87; state.sensors=24; state.offline=2;
+      state.alerts=[
+        {type:"warning", icon:"🔔", title:"Unusual sound activity", zone:"Wetlands", time:"2 min ago", open:true},
+        {type:"warning", icon:"💧", title:"Water level rising", zone:"Fair Lane Lake", time:"18 min ago", open:true},
+        {type:"info", icon:"📡", title:"New sensor connected", zone:"Outdoor Classroom", time:"25 min ago", open:true}
+      ];
+      updateAll();
+      toast("Mockup reset");
+    }
+
+    function phoneNav(id, btn){
+      document.querySelectorAll(".phone-content").forEach(s=>s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      document.querySelectorAll(".phone-nav button").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      toast("Mobile screen opened");
+    }
+
+    updateAll();
+    addConsole("GAIA platform started");
+  </script>
+</body>
+</html>
